@@ -1,0 +1,158 @@
+{
+  "_version": "1.73.1",
+  "sap.app": {
+    "id": "com.ya.books",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.19.3",
+      "toolsId": "fee9e06b-b30f-4ab1-92d5-8dc9c4420d11"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/logali-group/",
+        "type": "OData",
+        "settings": {
+          "language" : "ES",
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+       
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "handleValidation": true,
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.142.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "config": {
+			"sample": {
+				"stretch": true,
+				"files": [
+					"view/Main.view.xml",
+					"controller/Main.controller.ts",
+					"manifest.json"
+				]
+			}
+		},
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.ya.books.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ],
+      "js": [
+        {
+          "uri": "utils/Validator.js"
+        },
+         {
+          "uri": "utils/Validator.d.ts"
+        }
+      ]
+      
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.ya.books.view",
+        "async": true,
+        "viewPath": "com.ya.books.view"
+      },
+      "routes": [
+        {
+          "name": "RouteMaster",
+          "pattern": ":?query:",
+          "target": [
+            "TargetMaster"
+          ]
+        },
+        {
+          "name": "RouteDetails",
+          "pattern": "BooksSet(ID={key})/{action}",
+          "target": [
+            "TargetMaster",
+            "TargetDetails"
+          ]
+        }
+        ],
+      "targets": {
+        "TargetContainer": {
+          "viewName": "Container"
+        },
+        "TargetMaster": {
+          "parent": "TargetContainer",
+          "controlId": "fcl",
+          "controlAggregation": "beginColumnPages",
+          "viewName" : "Master" 
+        },
+         "TargetDetails": {
+          "parent": "TargetContainer",
+          "controlId": "fcl",
+          "controlAggregation": "midColumnPages",
+          "viewName" : "Master" 
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.ya.books.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

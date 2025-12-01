@@ -1,0 +1,226 @@
+<mvc:View 
+    controllerName="com.ya.books.controller.Master"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:fb="sap.ui.comp.filterbar">
+   
+    <f:DynamicPage xmlns:f="sap.f">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="{i18n>titlepage}" wrapping="true"/>
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader >
+                <fb:FilterBar search="onSearchPress"
+                              showClearOnFB="true"
+                              clear="onClearPress">
+                    <fb:filterGroupItems>
+                        <fb:FilterGroupItem 
+                                    groupName="filters"
+                                    name="bookCode"
+                                    label="{i18n>bookCode}"
+                                    visibleInFilterBar="true">
+                            <fb:control>
+                                <Input  />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+                        <fb:FilterGroupItem 
+                                    
+                                    groupName="filters"
+                                    name="category_ID"
+                                    label="{i18n>category_ID}"
+                                    visibleInFilterBar="true">
+                            <fb:control>
+                                <ComboBox 
+                                    id="category"
+                                    items="{/VH_Categories}"
+                                    showSecondaryValues="true">
+                                    <core:ListItem key="{ID}"
+                                                   text="{category}"/>
+                                
+                                </ComboBox>
+                            </fb:control>    
+                        </fb:FilterGroupItem>
+                        <fb:FilterGroupItem 
+                                    groupName="filters"
+                                    name="language_code"
+                                    label="{i18n>language_code}"
+                                    visibleInFilterBar="true">
+                            <fb:control>
+                                <ComboBox 
+                                    id="lenguaje"
+                                    items="{/Languages}"
+                                    showSecondaryValues="true">
+                                    <core:ListItem key="{code}"
+                                                   text="{name}"/>
+                                
+                                </ComboBox>
+                            </fb:control>    
+                        </fb:FilterGroupItem>
+                        <fb:FilterGroupItem 
+                                    groupName="filters"
+                                    name="publicationYear"
+                                    label="{i18n>publicationYear}"
+                                    visibleInFilterBar="true">
+                            <fb:control>
+                                <ComboBox 
+                                    id="year"
+                                    items="{/VH_Years}"
+                                    showSecondaryValues="true">
+                                    <core:ListItem key="{year}"
+                                                   text="{year}"/>
+                                
+                                </ComboBox>
+                            </fb:control>    
+                        </fb:FilterGroupItem>
+                        <fb:FilterGroupItem 
+                                    groupName="filters"
+                                    name="stock_code"
+                                    label="{i18n>stock_code}"
+                                    visibleInFilterBar="true">
+                            <fb:control>
+                                <MultiComboBox 
+                                        id="stock"
+                                        placeholder="Select Status"
+                                        maxWidth="650px"
+                                        items="{/VH_Status}"  >
+                                <core:Item key="{code}" text="{name}" />
+                                </MultiComboBox>
+                            </fb:control>   
+                        </fb:FilterGroupItem>
+                        <fb:FilterGroupItem 
+                                    groupName="filters"
+                                    name="rating"
+                                    label="{i18n>rating}"
+                                    visibleInFilterBar="true">
+                            <fb:control>
+                                <RatingIndicator/>
+                            </fb:control>
+                        </fb:FilterGroupItem>
+                        
+                        <fb:FilterGroupItem groupName="filters"
+                                            name="price"
+                                            label="{i18n>price}"
+                                            visibleInFilterBar="true">
+                                <fb:control>
+
+                                    <RangeSlider showAdvancedTooltip="true"/>
+                                
+                                </fb:control>                    
+                            </fb:FilterGroupItem>
+                    </fb:filterGroupItems>
+                </fb:FilterBar>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <Table id="table" 
+                   items="{/BooksSet}"
+                   mode="SingleSelectMaster"
+                   itemPress="onNavToDetails">
+                <headerToolbar>
+                    <Toolbar>
+                        <content>
+                            <Title
+                                core:require="{
+                                     MyFormatter: 'com/ya/books/model/formatter'
+                                }"
+                                text="{
+                                    path: 'view>/title',
+                                    formatter: 'MyFormatter.titleFormatter.bind($controller)'
+                                }"
+                                wrapping="true"/>
+                            <ToolbarSpacer/>
+                            <Button 
+                                    text="{i18n>create}"
+                                    tooltip="{i18n>create}"
+                                    type="Emphasized"
+                                    press="handleCreatePress"
+                                    width="6rem"/>
+                        </content>
+                    </Toolbar>
+                </headerToolbar>
+                <columns>
+                    <Column minScreenWidth="Small"
+                            demandPopin="true">
+                        <Label text="{i18n>titleBook}"></Label>        
+                    </Column>
+                    <Column minScreenWidth="Small"
+                            demandPopin="true"
+                            visible="false">
+                        <Label text="{i18n>description}"></Label>        
+                    </Column>
+                    <Column minScreenWidth="Small"
+                            demandPopin="true">
+                        <Label text="{i18n>author}"></Label>        
+                    </Column>
+                    <Column minScreenWidth="Small"
+                            demandPopin="true">
+                        <Label text="{i18n>category_ID}"></Label>        
+                    </Column>
+                    <Column minScreenWidth="Small"
+                            demandPopin="true"
+                            visible="false">
+                        <Label text="{i18n>language_code}"></Label>        
+                    </Column>
+                    <Column minScreenWidth="Small"
+                            demandPopin="true"
+                            visible="false">
+                        <Label text="{i18n>publicationYear}"></Label>        
+                    </Column>
+                    <Column minScreenWidth="Small"
+                            demandPopin="true">
+                        <Label text="{i18n>rating}"></Label>        
+                    </Column>
+                    <Column minScreenWidth="Small"
+                            demandPopin="true">
+                        <Label text="{i18n>price}"></Label>        
+                    </Column>
+                     <Column minScreenWidth="Small"
+                            demandPopin="true">
+                        <Label text="{i18n>stock_code}"></Label>        
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Navigation" >
+                        <cells>
+                            <ObjectIdentifier title="{bookCode}"
+                                              text="{title}"/>
+                            <Text text="{description}" visible="true"/>
+                            <Text text="{author}"/>
+                            <Text text="{category/category}" />
+                            <Text text="{language/name}" visible="true"/>
+                            <Text text="{path: 'publicationYear', type:'sap.ui.model.type.String'}" visible="true" />
+                            
+                            <RatingIndicator value="{rating}"
+                                             enabled="false"/>
+                            <ObjectNumber number="{
+                                parts: [
+                                    'price',
+                                    'currency_code'
+                                ],
+                                type: 'sap.ui.model.type.Currency',
+                                formatOptions: {
+                                    showMeasure: false
+                                }
+                            }" 
+                            unit="{currency_code}"/>
+                            <ObjectStatus text="{stock/name}"
+                                state="{=
+                                    ${stock_code} === 'Available'? 'Success' :
+                                    ${stock_code} === 'LowAvailability'? 'Warning' :
+                                    ${stock_code} === 'NotAvailable'? 'Error' : 'Information'
+                                }"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        
+        </f:content>
+    </f:DynamicPage>
+
+</mvc:View>

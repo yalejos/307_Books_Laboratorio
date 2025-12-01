@@ -1,0 +1,23 @@
+<mvc:View
+    controllerName="com.ya.books.controller.Container"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:mvc="sap.ui.core.mvc">
+
+    <f:FlexibleColumnLayout
+                            id="fcl"
+                            layout="{view>/layout}">
+        <f:beginColumnPages>
+            <mvc:XMLView id="master"
+                        viewName="com.ya.books.view.Master"
+                        type="XML"/>
+        </f:beginColumnPages>
+        
+        <f:midColumnPages>
+            <mvc:XMLView id="details"
+                        viewName="com.ya.books.view.Details"
+                        type="XML"/>
+        </f:midColumnPages>
+    </f:FlexibleColumnLayout>
+
+</mvc:View>
