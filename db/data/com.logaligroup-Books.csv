@@ -1,4 +1,4 @@
-ID,bookCode,title,description,author,category_ID,language_code,publicationYear,rating,price,currency_code,stock_code
+ID,bookCode,title,description,author,category_ID,language,publicationYear,rating,price,currency_code,stock_code
 9f16a8ac-0bf6-4ef7-8da8-0b4f3c4dad6c,BK001,The TypeScript Guide,A comprehensive guide to TypeScript,John Doe,0655fdd2-64f8-48da-a82a-a16970119f6e,EN,2022,4.5,29.99,USD,Available
 e1b81aae-dd5f-4e89-b076-7e042b7b0a2a,BK002,Mastering CAP,Deep dive into SAP CAP framework,Jane Smith,61532cb2-5023-4f46-825c-ced9cc5fa48e,EN,2023,4.8,39.99,USD,LowAvailability
 3e1659a7-8222-4f26-a88f-6bcb32b25058,BK003,Node.js Essentials,Everything about Node.js development,Alex Johnson,be0b488f-d388-4b5f-82d9-7c88c5332e14,EN,2021,4.3,25.5,USD,Available
